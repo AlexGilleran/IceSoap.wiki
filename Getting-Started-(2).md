@@ -15,7 +15,7 @@ If you've read GettingStarted1 then you know that I've seen my request, and it h
 </soapenv:Envelope>
 ```
 
-If you look carefully you'll see that the SOAP namespace it uses is `http://schemas.xmlsoap.org/soap/envelope` - this indicates it's a Soap 1.1 service. If the namespace was `"http://www.w3.org/2003/05/soap-envelope` that would mean SOAP 1.2. In my experience, most SOAP services that you'd want to consume with a mobile phone are SOAP 1.1, and yours probably will be too - if it isn't, keep following this tutorial, and also consult the [SOAPv12 wiki article](http://code.google.com/p/icesoap/wiki/SOAPv12) to see what you'll have to do differently.
+If you look carefully you'll see that the SOAP namespace it uses is `http://schemas.xmlsoap.org/soap/envelope` - this indicates it's a Soap 1.1 service. If the namespace was `"http://www.w3.org/2003/05/soap-envelope` that would mean SOAP 1.2. In my experience, most SOAP services that you'd want to consume with a mobile phone are SOAP 1.1, and yours probably will be too - if it isn't, keep following this tutorial, and also consult the [SOAP v1.2 wiki article](https://github.com/AlexGilleran/IceSoap/wiki/SOAP-v1.2) to see what you'll have to do differently.
 
 ## Building the Envelope ##
 At this point, envelope creation in IceSoap is done programmatically (i.e. there's no generator to help you). This means that you get a bunch more control over what you do, but you have to work a bit harder.
