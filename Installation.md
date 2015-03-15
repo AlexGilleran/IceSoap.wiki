@@ -2,7 +2,13 @@
 
 If you can, I recommend you use Maven to resolve the dependency to IceSoap - it's a bit of a hump to initially get working but it makes things much easier once you do.
 
-IceSoap is hosted on the central repository by Sonatype, so all you have to do is put this into `<dependencies>` in your pom.xml file:
+IceSoap is hosted on the central repository by Sonatype, so all you have to do is put this into `<dependencies>` in your gradle file:
+
+```
+compile 'com.alexgilleran:icesoap:1.0.7'
+```
+
+Or if you're still using maven, pom.xml file:
 
 ```
 <dependency>
