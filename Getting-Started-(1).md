@@ -123,4 +123,4 @@ This is a pretty good web service in that it only gives me what I need. A lot of
 
 It's important for you to identify exactly what you need and only model that in your app - every bit of cruft you ignore makes your app a bit better designed and a bit faster when parsing.
 
-Next up: GettingStarted2, in which we actually write some Java code based on the information we just gleaned.
+Next up: [Getting Started (2)](https://github.com/AlexGilleran/IceSoap/wiki/Getting-Started-%282%29), in which we actually write some Java code based on the information we just gleaned.
