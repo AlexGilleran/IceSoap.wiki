@@ -1,1 +1,1 @@
-Welcome to the IceSoap2 wiki!
+Welcome to the IceSoap wiki - pages are on the right ->
