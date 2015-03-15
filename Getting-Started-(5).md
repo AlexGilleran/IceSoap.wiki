@@ -1,6 +1,6 @@
 # Part 5: Using Requests In Your App #
 
-If you've followed the instructions from GettingStarted4 then you have your requests set up and instantiated. But before you let them loose you'll have to use an observer to them to get the result back.
+If you've followed the instructions from [Getting Started (4)](https://github.com/AlexGilleran/IceSoap/wiki/Getting-Started-%284%29) then you have your requests set up and instantiated. But before you let them loose you'll have to use an observer to them to get the result back.
 
 ## SOAPObserver ##
 All calls made by IceSoap are asynchronous - this means that you can't just call a function to get the result of a SOAP call, as that would lock the thread. Instead you must use an implementation of `SOAPObserver` to catch the response of the service when it happens.
@@ -32,7 +32,7 @@ This will occur if there's an exception during the execution of the request (thi
 
 In the event of the server returning an HTTP 500 error code, information will be returned in XML format and parsed by IceSoap - you can access this by calling `getSOAPFault()` on the request. If you choose to use the `SOAP11Request` interface, this will default to the basic `SOAP11Fault` type - if you need more information from SOAPFaults, refer to [the wiki](http://code.google.com/p/icesoap/wiki/SOAPFaultCustomisation).
 
-For an example of a `SOAPObserver`, look at [DefineActivity](http://code.google.com/p/icesoap/source/browse/IceSoapExample/src/main/java/com/alexgilleran/icesoap/example/activities/DefineActivity.java) in the example app.
+For an example of a `SOAPObserver`, look at [DefineActivity](https://github.com/AlexGilleran/IceSoap/blob/master/IceSoapExample/src/main/java/com/alexgilleran/icesoap/example/activities/DefineActivity.java) in the example app.
 
 ## SOAPListObserver ##
 The `SOAPListObserver` is an extension of the `SOAPObserver` interface that handles `ListRequest`s. This has an extra method:
@@ -71,8 +71,8 @@ This simply registers the passed observer then executes the request.
 
 Once you've got all of that setup, you'll have completed your first request with IceSoap! Have a pat on the back!
 
-In the likely event you need a bit more help, you can have a look at the sample app [here](http://code.google.com/p/icesoap/source/browse/IceSoapExample#IceSoapExample%2Fsrc%2Fmain%2Fjava%2Fcom%2Falexgilleran%2Ficesoap%2Fexample). The Javadoc explaining all the individual method calls (and more) is [here](http://icesoap.googlecode.com/git-history/icesoap-1.0.2/IceSoap/javadoc/index.html).
+In the likely event you need a bit more help, you can have a look at the sample app [here](https://github.com/AlexGilleran/IceSoap/tree/master/IceSoapExample/src/main/java/com/alexgilleran/icesoap/example). The Javadoc explaining all the individual method calls (and more) is [here](http://icesoap.googlecode.com/git-history/icesoap-1.0.2/IceSoap/javadoc/index.html).
 
-If you want some more clarification on what all the `SOAP11Fault` nonsense was all about, check out the article on customising SOAP Fault handling [here](http://code.google.com/p/icesoap/wiki/SOAPFaultCustomisation).
+If you want some more clarification on what all the `SOAP11Fault` nonsense was all about, check out the article on customising SOAP Fault handling [here](https://github.com/AlexGilleran/IceSoap/wiki/Using-Custom-SOAP-Faults).
 
 Best of luck!
