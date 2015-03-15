@@ -76,8 +76,8 @@ public class DefineWordEnvelope extends BaseSOAP11Envelope {
 }
 ```
 
-You'll notice that there's some commonality between the classes - if you have this too, you'll probably want to pull that up into a superclass as I have in the [example](http://code.google.com/p/icesoap/source/browse/IceSoapExample#IceSoapExample%2Fsrc%2Fmain%2Fjava%2Fcom%2Falexgilleran%2Ficesoap%2Fexample%2Fenvelopes).
+You'll notice that there's some commonality between the classes - if you have this too, you'll probably want to pull that up into a superclass as I have in the [example](https://github.com/AlexGilleran/IceSoap/tree/master/IceSoapExample/src/main/java/com/alexgilleran/icesoap/example/envelopes).
 
 There's a bunch of methods on the SOAPEnvelope interface and I'm not going to go into them here (there's a Javadoc for that). The important concepts to remember are that an XML document is made up of many child nodes, which may in turn have their own child nodes (making them Parent Nodes), and so on. These nodes are represented by the XMLNode interface, which has a number of methods for setting up types, namespaces, attributes etc, and the XMLParentNode interface, which is for nodes that have child nodes. A SOAPEnvelope is basically a pre-baked XMLParentNode, with all the SOAP namespaces already setup and with two easily accessible child nodes (getHeader() and getBody()) for you to change as you wish.
 
-Next up: Now I've got my envelopes, it's over to GettingStarted3 to parse the responses from them.
+Next up: Now I've got my envelopes, it's over to [Getting Started (3)](https://github.com/AlexGilleran/IceSoap/wiki/Getting-Started-%283%29) to parse the responses from them.
