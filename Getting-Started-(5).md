@@ -71,7 +71,7 @@ This simply registers the passed observer then executes the request.
 
 Once you've got all of that setup, you'll have completed your first request with IceSoap! Have a pat on the back!
 
-In the likely event you need a bit more help, you can have a look at the sample app [here](https://github.com/AlexGilleran/IceSoap/tree/master/IceSoapExample/src/main/java/com/alexgilleran/icesoap/example). The Javadoc explaining all the individual method calls (and more) is [here](http://icesoap.googlecode.com/git-history/icesoap-1.0.2/IceSoap/javadoc/index.html).
+In the likely event you need a bit more help, you can have a look at the sample app [here](https://github.com/AlexGilleran/IceSoap/tree/master/IceSoapExample/src/main/java/com/alexgilleran/icesoap/example). The Javadoc explaining all the individual method calls (and more) is [here](http://alexgilleran.github.io/IceSoap/javadoc).
 
 If you want some more clarification on what all the `SOAP11Fault` nonsense was all about, check out the article on customising SOAP Fault handling [here](https://github.com/AlexGilleran/IceSoap/wiki/Using-Custom-SOAP-Faults).
 
