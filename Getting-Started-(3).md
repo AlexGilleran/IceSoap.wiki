@@ -171,4 +171,4 @@ By declaring it as a `List` (or any type assignable to `List`, such as `ArrayLis
 </Dictionary>
 ```
 
-**Up next:** GettingStarted4, in which we build requests.
+**Up next:** [Getting Started (4)](https://github.com/AlexGilleran/IceSoap/wiki/Getting-Started-%284%29), in which we build requests.
