@@ -1,5 +1,5 @@
 # Introduction #
-This is adapted from the bug report kindly sent in by Darko Grozdanovski in [Issue 14](https://code.google.com/p/icesoap/issues/detail?id=14). Basically, within Android AsyncTasks have to be generated on the UI thread, and somehow this isn't always guaranteed even though it should be - see [the Android issue page](http://code.google.com/p/android/issues/detail?id=20915) for more details on the bug - at the time of writing it's still marked "for future release". As far as I can tell it seems to affect 2.2 and 2.3, but I'm not sure what else it affects.
+This is adapted from the bug report kindly sent in by Darko Grozdanovski in [Issue 14](https://github.com/AlexGilleran/icesoap-gcode-import/issues/14). Basically, within Android AsyncTasks have to be generated on the UI thread, and somehow this isn't always guaranteed even though it should be - see [the Android issue page](http://code.google.com/p/android/issues/detail?id=20915). This should be fixed for most still-used versions of Android now, but will still affect at least 2.2 and 2.3.
 
 # Details #
 
