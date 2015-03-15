@@ -4,7 +4,7 @@ By now we have all the building blocks for our SOAP call - we have the envelope 
 
 In IceSoap this is done via the use of the `Request` interface, which takes in a URL, an Envelope, a SOAP action (as a String) and the class to parse (and potentially the soapfault to parse - more on that later), and handles all the networking and parsing - you just have to instantiate it.
 
-**Note:** For the purposes of simplicity, this tutorial uses the `SOAP11Request` interface which is an extension of `Request` that defaults what is returned in the event of a SOAP Fault and is fine for most applications. For customising the handling of SOAPFaults, refer to the wiki article on [SOAP Fault Customisation](http://code.google.com/p/icesoap/wiki/SOAPFaultCustomisation).
+**Note:** For the purposes of simplicity, this tutorial uses the `SOAP11Request` interface which is an extension of `Request` that defaults what is returned in the event of a SOAP Fault and is fine for most applications. For customising the handling of SOAPFaults, refer to the wiki article on [SOAP Fault Customisation](https://github.com/AlexGilleran/IceSoap/wiki/Using-Custom-SOAP-Faults).
 
 ## The RequestFactory ##
 
@@ -64,4 +64,4 @@ SOAP11ListRequest<Dictionary> dictionaryRequest = requestFactory.buildListReques
 ```
 (obviously you should use constants for a lot of these values)
 
-**Up Next:** GettingStarted5, in which we use our brand new Requests and perform some SOAP calls!
+**Up Next:** [Getting Started (5)](https://github.com/AlexGilleran/IceSoap/wiki/Getting-Started-%285%29), in which we use our brand new Requests and perform some SOAP calls!
