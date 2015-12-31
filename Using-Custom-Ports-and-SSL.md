@@ -1,17 +1,32 @@
 # Using Custom Ports and SSL #
 
-IceSoap uses an implementation of the `SOAPRequester` to perform requests. By default, it will use the reference `ApacheSOAPRequester`, which uses the Apache HttpClient built into Android to do requests. This implementation uses HTTP as a transport, and uses port 80 (or port 443 for SSL) with the associated PlainSocketFactory or SSLSocketFactory depending on whether the call is SSL or not.
+IceSoap uses an implementation of the `SOAPRequester` to perform requests. By default, it will use the default `HUCSoapRequester`. This implementation uses HTTP as a transport, and uses port 80 (or port 443 for SSL) through `HttpURLConnection`, with the associated PlainSocketFactory or SSLSocketFactory depending on whether the call is SSL or not.
 
 This works for most cases, but there some in which it won't:
-  * Your service is on a non-standard port
   * Your service uses SSL and a self-signed certificate
-  * You want to use a method other than the default HttpClient to do HTTP calls (e.g. to use `UrlConnection`, do fancier caching etc.)
+  * You want to use a method other than the default HttpClient to do HTTP calls
+  * You want to manipulate the implementation of how `HUCSOAPRequester` or `ApacheSOAPRequester` work (e.g. change cache settings etc)
+  * You want to use certificate pinning.
   * Your service is a SOAP 1.2 service that uses a transport other than HTTP
 
-In the first two cases, you can extend the built-in `ApacheSOAPRequester` (keep reading) - for the rest, you'll need to implement your own `SOAPRequester` (skip to the end).
+In the first two cases, you can extend the built-in `HUCSOAPRequester` or `ApacheSOAPRequester` (keep reading) - for the rest, you'll need to implement your own `SOAPRequester` (skip to the end).
+
+## Extending HUCSOAPRequester ##
+Create a new class that extends `HUCSOAPRequester` - you'll need to override the buildHttpUrlConnection() method.
+
+e.g.
+```
+protected HttpURLConnection buildHttpUrlConnection(URL url) throws IOException {
+    HttpsURLConnection conn = (HttpsURLConnection) url.openConnection();
+
+    conn.setSSLSocketFactory(mySocketFactory);
+    
+    return conn;
+}
+```
 
 ## Extending ApacheSOAPRequester ##
-Create a new class that extends `ApacheSOAPRequester` - you'll need to override the getSchemeRegistry() method.
+`ApacheSOAPRequester` is a legacy `SOAPRequester` implementation that uses Apache HttpComponents instead of `HttpURLConnection`. If you want to extend this, create a new class that extends `ApacheSOAPRequester` - you'll need to override the getSchemeRegistry() method.
 
 Normally, this looks like so:
 
@@ -41,7 +56,7 @@ protected SchemeRegistry getSchemeRegistry() {
 }
 ```
 
-## Using Your Own Socket Factories (Self-Signed Certificates) ##
+### Using Your Own Socket Factories (Self-Signed Certificates)
 In addition to changing around the ports, you can also override `getSchemeRegistry()` to specify your own `SocketFactory` for certain ports, like so:
 
 ```
@@ -62,7 +77,7 @@ Creating a `SocketFactory` to allow connections to self-signed certificate is da
 http://stackoverflow.com/questions/1217141/self-signed-ssl-acceptance-android
 
 ## Using your new SOAPRequester Implementation ##
-Now you've got your new `SOAPRequester`, either by extending `ApacheSOAPRequester` or by creating your own from scratch, you're going to want to use it for your requests.
+Now you've got your new `SOAPRequester`, either by extending `HUCSoapRequester`, `ApacheSOAPRequester` or by creating your own from scratch, you're going to want to use it for your requests.
 
 This is done at the `RequestFactory` level - either pass the requester to the constructor `RequestFactoryImpl` (assuming that that's the implementation of `RequestFactory` that you're using):
 
