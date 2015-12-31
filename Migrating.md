@@ -1,3 +1,7 @@
+# v1.1.0
+## HttpURLConnection used by default
+In accordance with changes to Android that deprecate the Apache HttpClient, IceSoap now uses an HttpURLConnection-based `SOAPRequester` implementation by default. `ApacheSOAPRequester` is still part of the code and can still be used, but be aware that as of 1.1.0, `SOAPRequesterImpl` instances that do not specify a specific `SOAPRequester` will use this new implementation.
+
 # v1.0.5 #
 ## Change to annotations for lists annotated with `@XMLField` ##
 In order to make improvements to the way lists inside XML objects are parsed, the way that XPaths are used has changed.
