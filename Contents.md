@@ -26,3 +26,6 @@ How to override IceSoap's standard SSL config to use features like self-signed c
 
 ### [Using Custom SOAP Faults](https://github.com/AlexGilleran/IceSoap/wiki/Using-Custom-SOAP-Faults)
 SOAP services will often pass error details in custom schemas - this shows you how to parse these with IceSoap how you would a normal envelope.
+
+### [Javadoc](http://alexgilleran.github.io/IceSoap/javadoc/)
+Explains the API
