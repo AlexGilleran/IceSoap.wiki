@@ -1,7 +1,7 @@
-## [Installation](https://github.com/AlexGilleran/IceSoap/wiki/Installation)
+### [Installation](https://github.com/AlexGilleran/IceSoap/wiki/Installation)
 Takes you through downloading and installing IceSoap.
 
-## Getting Started
+### Getting Started
 The Getting Started guide takes you through each step of the process of using IceSoap. It assumes you have a basic knowledge of how to work with Java and Android.
 
   1. **[Getting Started 1](https://github.com/AlexGilleran/IceSoap/wiki/Getting-Started-%281%29)** Identifying the requests and responses of your target service, using SoapUI
@@ -11,3 +11,18 @@ The Getting Started guide takes you through each step of the process of using Ic
   1. **[Getting Started 5](https://github.com/AlexGilleran/IceSoap/wiki/Getting-Started-%285%29)** Putting everything together and using IceSoap in your app.
 
 The guide is long for something labelled "Getting Started", but the idea is to provide you with everything you need to know to get started with it. If I've missed something important, please make a comment or shoot me an email.
+
+### Migrating
+Takes you through changes that have to be made when changing versions.
+
+### Processors
+Explains IceSoap processors, which allow you to define custom transforms of Strings in envelopes to other types.
+
+### Soap v1.2
+How to use IceSoap to consume SOAP 1.2 services - chances are you don't need this as most SOAP services are 1.2.
+
+### Using Custom Ports and SSL
+How to override IceSoap's standard SSL config to use features like self-signed certificates or certificate pinning.
+
+### Using Custom SOAP Faults
+SOAP services will often pass error details in custom schemas - this shows you how to parse these with IceSoap how you would a normal envelope.
