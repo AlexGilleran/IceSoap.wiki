@@ -1,4 +1,7 @@
-# Getting Started #
+# [Installation](https://github.com/AlexGilleran/IceSoap/wiki/Installation)
+Takes you through downloading and installing IceSoap.
+
+# Getting Started
 The Getting Started guide takes you through each step of the process of using IceSoap. It assumes you have a basic knowledge of how to work with Java and Android.
 
   1. **[Getting Started 1](https://github.com/AlexGilleran/IceSoap/wiki/Getting-Started-%281%29)** Identifying the requests and responses of your target service, using SoapUI
