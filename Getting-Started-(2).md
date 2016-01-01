@@ -2,7 +2,7 @@
 
 ## SOAP 1.1 vs SOAP 1.2 ##
 
-New in IceSoap v1.0.2 is better support for SOAP 1.2. If you're not familiar with different SOAP versions, there are two main ones in use today - 1.1 and 1.2, and whether I want to use one or the other is going to affect how I build up my envelope.
+If you're not familiar with different SOAP versions, there are two main ones in use today - 1.1 and 1.2, and whether I want to use one or the other is going to affect how I build up my envelope.
 
 If you've read GettingStarted1 then you know that I've seen my request, and it has to look something like this:
 
