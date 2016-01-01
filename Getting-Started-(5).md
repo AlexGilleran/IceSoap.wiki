@@ -24,10 +24,10 @@ private SOAP11Observer<T> AnonymousObserver = new SOAP11Observer<T>() {
 
 You'll notice there are two methods that you have to implement:
 
-### onCompletion(Request`<`T, SOAP11Fault`>` request) ###
+### `onCompletion(Request<T, SOAP11Fault> request)` ###
 This is called on the completion of a request, and passes the request that's completed through - you can get the object that's been parsed by invoking `request.getResult()`. This is where you put whatever you want to do with the data you've retrieved from the service - this will usually be something like refresh a `TextView`.
 
-### onException(Request`<`T, SOAP11Fault`>` request, SOAPException e) ###
+### `onException(Request<T, SOAP11Fault> request, SOAPException e)` ###
 This will occur if there's an exception during the execution of the request (this will be the cause of the SOAPException that's returned). This could be network issues, a server error or a parsing issue. This has to be passed as a parameter because the conventional Java method of throwing exceptions doesn't gel with the asynchronous nature of IceSoap. Therefore, think of this method as a `catch` block for your request - what do you want to do if something goes wrong? E.g. log the error, display a message to the user etc.
 
 In the event of the server returning an HTTP 500 error code, information will be returned in XML format and parsed by IceSoap - you can access this by calling `getSOAPFault()` on the request. If you choose to use the `SOAP11Request` interface, this will default to the basic `SOAP11Fault` type - if you need more information from SOAPFaults, refer to [the wiki](http://code.google.com/p/icesoap/wiki/SOAPFaultCustomisation).
@@ -37,10 +37,10 @@ For an example of a `SOAPObserver`, look at [DefineActivity](https://github.com/
 ## SOAPListObserver ##
 The `SOAPListObserver` is an extension of the `SOAPObserver` interface that handles `ListRequest`s. This has an extra method:
 
-### onNewItem(Request`<`List`<`T`>`, SOAP11Fault`>` request, T item) ###
+### `onNewItem(Request<List<T>, SOAP11Fault> request, T item)` ###
 This is called every time the `ListRequest` completely parses an item in the list. The most common use case for this is having a ListView that loads in new items as they're downloaded and parsed, rather than waiting until the whole list is parsed before displaying anything - what you do with it, however, is limited only by your creativity. The item that's been parsed will be passed to this method as the last parameter.
 
-For an example of a `ListSOAPObserver` see [DictionaryListActivity](http://code.google.com/p/icesoap/source/browse/IceSoapExample/src/main/java/com/alexgilleran/icesoap/example/activities/DictionaryListActivity.java) in the example app.
+For an example of a `ListSOAPObserver` see [DictionaryListActivity](https://github.com/AlexGilleran/IceSoap/blob/master/IceSoapExample/src/main/java/com/alexgilleran/icesoap/example/activities/DictionaryListActivity.java) in the example app.
 
 ## Executing the Request ##
 Now that you've got an observer, it's time to register it with the request (_before_ execution - that'll happen in a second). You can do this via the `registerObserver` method like so:
